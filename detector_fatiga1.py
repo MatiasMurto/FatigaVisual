@@ -4506,6 +4506,11 @@ class InterfazFatiga(ctk.CTkFrame):
             activo = key == nombre
             btn.configure(fg_color="#1f4a6b" if activo else "transparent",
                           text_color="white" if activo else "#cccccc")
+            
+#################################################################################################
+    # CONTROL DEL MONITOREO: PANEL LATERAL 
+#################################################################################################
+            
 
     def _construir_vista_control(self, tab):
         # ── Barra de acciones: lo que antes vivía en el rail lateral ──
@@ -4566,61 +4571,176 @@ class InterfazFatiga(ctk.CTkFrame):
                                 fg_color=TemaArgos.PANEL, border_width=1,
                                 border_color=TemaArgos.LINEA)
         card_sw.pack(fill="x", padx=2, pady=(0, 8))
-        ctk.CTkLabel(card_sw, text="MOSTRAR EN PANTALLA", anchor="w",
-                     font=TemaArgos.ui(9, "bold"), text_color=TemaArgos.TEXTO_TENUE).pack(
-            fill="x", padx=12, pady=(10, 4))
-        self.sw_camara = ctk.CTkSwitch(card_sw, text="Cámara", command=self._sw_camara,
-                                        font=TemaArgos.ui(12),
-                                        progress_color=TemaArgos.ACENTO)
-        self.sw_camara.pack(anchor="w", padx=12, pady=(0, 6))   # apagado por defecto
-        self.sw_metricas = ctk.CTkSwitch(card_sw, text="Métricas en vivo",
-                                          command=self._sw_metricas,
-                                          font=TemaArgos.ui(12),
-                                          progress_color=TemaArgos.ACENTO)
-        self.sw_metricas.select()                                # encendido por defecto
+        
+        
+        ctk.CTkLabel(
+            card_sw,
+            text="MOSTRAR EN PANTALLA",
+            anchor="w",
+            font=TemaArgos.ui(10, "bold"),
+            text_color=TemaArgos.TEXTO_TENUE
+        ).pack(fill="x", padx=12, pady=(10, 4))
+                     
+                     
+
+    # Interruptor: Cámara
+        self.sw_camara = ctk.CTkSwitch(
+            card_sw,
+            text="Cámara",
+            command=self._sw_camara,
+            font=TemaArgos.ui(12),
+            text_color=TemaArgos.TEXTO_SUAVE,
+            switch_width=42,
+            switch_height=22,
+            corner_radius=100,
+            border_width=1,
+            fg_color=TemaArgos.LINEA,
+            progress_color=TemaArgos.ACENTO,
+            button_color=TemaArgos.TEXTO,
+            button_hover_color="#B8D4E8"
+        )
+        self.sw_camara.pack(anchor="w", padx=12, pady=(2, 8))
+
+
+        # Interruptor: Métricas en vivo
+        self.sw_metricas = ctk.CTkSwitch(
+            card_sw,
+            text="Métricas en vivo",
+            command=self._sw_metricas,
+            font=TemaArgos.ui(12),
+            text_color=TemaArgos.TEXTO_SUAVE,
+            switch_width=42,
+            switch_height=22,
+            corner_radius=100,
+            border_width=1,
+            fg_color=TemaArgos.LINEA,
+            progress_color=TemaArgos.ACENTO,
+            button_color=TemaArgos.TEXTO,
+            button_hover_color="#B8D4E8"
+        )
+        self.sw_metricas.select()
         self.sw_metricas.pack(anchor="w", padx=12, pady=(0, 10))
-
-        # Card: canales de aviso. El sonido siempre debe poder apagarse —
-        # en oficina compartida un beep recurrente es inaceptable.
-        card_av = ctk.CTkFrame(columna, corner_radius=TemaArgos.RADIO_CARD,
-                                fg_color=TemaArgos.PANEL, border_width=1,
-                                border_color=TemaArgos.LINEA)
+        
+                # Card: canales de aviso
+        card_av = ctk.CTkFrame(
+            columna,
+            corner_radius=TemaArgos.RADIO_CARD,
+            fg_color=TemaArgos.PANEL,
+            border_width=1,
+            border_color=TemaArgos.LINEA
+        )
         card_av.pack(fill="x", padx=2, pady=(0, 8))
-        ctk.CTkLabel(card_av, text="AVISOS DE FATIGA", anchor="w",
-                     font=TemaArgos.ui(9, "bold"),
-                     text_color=TemaArgos.TEXTO_TENUE).pack(fill="x", padx=12, pady=(10, 4))
-        self.sw_sonido = ctk.CTkSwitch(card_av, text="Sonido",
-                                        command=self._sw_sonido,
-                                        font=TemaArgos.ui(12),
-                                        progress_color=TemaArgos.ACENTO)
-        self.sw_sonido.select()
-        self.sw_sonido.pack(anchor="w", padx=12, pady=(0, 6))
-        self.sw_toast = ctk.CTkSwitch(card_av, text="Notificaciones",
-                                       command=self._sw_toast,
-                                       font=TemaArgos.ui(12),
-                                       progress_color=TemaArgos.ACENTO)
-        self.sw_toast.select()
-        self.sw_toast.pack(anchor="w", padx=12, pady=(0, 6))
-        self.sw_modal = ctk.CTkSwitch(card_av, text="Aviso bloqueante (severa)",
-                                       command=self._sw_modal,
-                                       font=TemaArgos.ui(12),
-                                       progress_color=TemaArgos.ACENTO)
-        self.sw_modal.select()
-        self.sw_modal.pack(anchor="w", padx=12, pady=(0, 8))
 
+        ctk.CTkLabel(
+            card_av,
+            text="AVISOS DE FATIGA",
+            anchor="w",
+            font=TemaArgos.ui(10, "bold"),
+            text_color=TemaArgos.TEXTO_TENUE
+        ).pack(fill="x", padx=12, pady=(10, 4))
+
+
+        # Interruptor: Sonido
+        self.sw_sonido = ctk.CTkSwitch(
+            card_av,
+            text="Sonido",
+            command=self._sw_sonido,
+            font=TemaArgos.ui(12),
+            text_color=TemaArgos.TEXTO_SUAVE,
+            switch_width=42,
+            switch_height=22,
+            corner_radius=100,
+            border_width=1,
+            fg_color=TemaArgos.LINEA,
+            progress_color=TemaArgos.ACENTO,
+            button_color=TemaArgos.TEXTO,
+            button_hover_color="#B8D4E8"
+        )
+        self.sw_sonido.select()
+        self.sw_sonido.pack(anchor="w", padx=12, pady=(2, 8))
+
+
+        # Interruptor: Notificaciones
+        self.sw_toast = ctk.CTkSwitch(
+            card_av,
+            text="Notificaciones",
+            command=self._sw_toast,
+            font=TemaArgos.ui(12),
+            text_color=TemaArgos.TEXTO_SUAVE,
+            switch_width=42,
+            switch_height=22,
+            corner_radius=100,
+            border_width=1,
+            fg_color=TemaArgos.LINEA,
+            progress_color=TemaArgos.ACENTO,
+            button_color=TemaArgos.TEXTO,
+            button_hover_color="#B8D4E8"
+        )
+        self.sw_toast.select()
+        self.sw_toast.pack(anchor="w", padx=12, pady=(0, 8))
+
+
+        # Interruptor: Aviso bloqueante
+        self.sw_modal = ctk.CTkSwitch(
+            card_av,
+            text="Aviso bloqueante (severa)",
+            command=self._sw_modal,
+            font=TemaArgos.ui(12),
+            text_color=TemaArgos.TEXTO_SUAVE,
+            switch_width=42,
+            switch_height=22,
+            corner_radius=100,
+            border_width=1,
+            fg_color=TemaArgos.LINEA,
+            progress_color=TemaArgos.ACENTO,
+            button_color=TemaArgos.TEXTO,
+            button_hover_color="#B8D4E8"
+        )
+        self.sw_modal.select()
+        self.sw_modal.pack(anchor="w", padx=12, pady=(0, 10))
+
+     
+        
+    # Simulación de niveles de alerta
+    
         fila_prueba = ctk.CTkFrame(card_av, fg_color="transparent")
-        fila_prueba.pack(fill="x", padx=12, pady=(0, 10))
-        ctk.CTkLabel(fila_prueba, text="Probar:", font=TemaArgos.ui(10),
-                     text_color=TemaArgos.TEXTO_TENUE).pack(side="left", padx=(0, 6))
-        for etiqueta, nivel in (("Leve", "Leve"), ("Mod.", "Moderada"), ("Sev.", "Severa")):
-            ctk.CTkButton(fila_prueba, text=etiqueta, width=46, height=24,
-                          font=TemaArgos.ui(10), fg_color="transparent",
-                          hover_color=TemaArgos.PANEL_ALTO,
-                          text_color=TemaArgos.TEXTO_SUAVE,
-                          border_width=1, border_color=TemaArgos.ACENTO,
-                          corner_radius=TemaArgos.RADIO,
-                          command=lambda n=nivel: self.alertas.probar(n)
-                          ).pack(side="left", padx=2)
+        fila_prueba.pack(fill="x", padx=12, pady=(2, 12))
+
+        ctk.CTkLabel(
+            fila_prueba,
+            text="SIMULAR NIVEL DE ALERTA",
+            font=TemaArgos.ui(9, "bold"),
+            text_color=TemaArgos.TEXTO_TENUE
+        ).pack(anchor="w", pady=(0, 8))
+
+        contenedor_botones = ctk.CTkFrame(
+            fila_prueba,
+            fg_color="transparent"
+        )
+        contenedor_botones.pack(fill="x")
+
+        niveles = (
+            ("LEVE", "Leve", "#176B65", "#21877F"),
+            ("MOD.", "Moderada", "#8A5B20", "#B47729"),
+            ("SEV.", "Severa", "#842F3B", "#A83D4B")
+        )
+
+        for etiqueta, nivel, color, hover in niveles:
+            ctk.CTkButton(
+                contenedor_botones,
+                text=etiqueta,
+                width=68,
+                height=30,
+                font=TemaArgos.ui(10, "bold"),
+                fg_color=color,
+                hover_color=hover,
+                text_color="#FFFFFF",
+                corner_radius=6,
+                border_width=0,
+                command=lambda n=nivel: self.alertas.probar(n)
+            ).pack(side="left", expand=True, fill="x", padx=3)
+
+
 
         # El estado y los FPS viven ahora en la barra de acciones, arriba.
         # Métricas en vivo (bloque ocultable con el interruptor "Métricas en vivo")
@@ -4628,58 +4748,153 @@ class InterfazFatiga(ctk.CTkFrame):
         self.frame_metricas.pack(fill="x")
         mf = self.frame_metricas
 
-        card_ear = ctk.CTkFrame(mf, corner_radius=8)
+        
+        card_ear = ctk.CTkFrame(
+            mf,
+            corner_radius=TemaArgos.RADIO_CARD,
+            fg_color=TemaArgos.PANEL,
+            border_width=1,
+            border_color=TemaArgos.LINEA
+        )
         card_ear.pack(fill="x", pady=(0, 8))
-        self.label_ear = ctk.CTkLabel(card_ear, text="EAR: 0.000", anchor="w",
-                                       font=ctk.CTkFont(size=15, weight="bold"))
+
+        self.label_ear = ctk.CTkLabel(
+            card_ear,
+            text="EAR: 0.000",
+            anchor="w",
+            font=TemaArgos.ui(16, "bold"),
+            text_color=TemaArgos.TEXTO
+        )
         self.label_ear.pack(padx=12, pady=(10, 2), anchor="w")
-        self.label_estado_ojo = ctk.CTkLabel(card_ear, text="Ojo: —", anchor="w",
-                                              text_color="#aaa", font=ctk.CTkFont(size=11))
+
+
+        self.label_estado_ojo = ctk.CTkLabel(
+            card_ear,
+            text="Ojo: —",
+            anchor="w",
+            text_color="#aaa",
+            font=TemaArgos.ui(11)
+        )
         self.label_estado_ojo.pack(padx=12, pady=(0, 10), anchor="w")
 
-        card_conteo = ctk.CTkFrame(mf, corner_radius=8)
+
+        
+        card_conteo = ctk.CTkFrame(
+            mf,
+            corner_radius=TemaArgos.RADIO_CARD,
+            fg_color=TemaArgos.PANEL,
+            border_width=1,
+            border_color=TemaArgos.LINEA
+        )
         card_conteo.pack(fill="x", pady=(0, 8))
-        ctk.CTkLabel(card_conteo, text="PARPADEOS", anchor="w",
-                     font=ctk.CTkFont(size=10, weight="bold"), text_color="gray").pack(
-            fill="x", padx=12, pady=(10, 2))
-        self.label_parpadeos = ctk.CTkLabel(card_conteo, text="0", anchor="w",
-                                             font=ctk.CTkFont(size=20, weight="bold"))
+
+        ctk.CTkLabel(
+            card_conteo,
+            text="PARPADEOS",
+            anchor="w",
+            font=TemaArgos.ui(10, "bold"),
+            text_color="gray"
+        ).pack(fill="x", padx=12, pady=(10, 2))
+
+        self.label_parpadeos = ctk.CTkLabel(
+            card_conteo,
+            text="0",
+            anchor="w",
+            font=TemaArgos.ui(24, "bold")
+        )
         self.label_parpadeos.pack(padx=12, anchor="w")
+
         fila_chips = ctk.CTkFrame(card_conteo, fg_color="transparent")
         fila_chips.pack(fill="x", padx=12, pady=(4, 10))
-        self.label_prolongados = ctk.CTkLabel(fila_chips, text="Prolongados: 0", anchor="w",
-                                              text_color="#ff9040", font=ctk.CTkFont(size=11))
+
+        self.label_prolongados = ctk.CTkLabel(
+            fila_chips,
+            text="Prolongados: 0",
+            anchor="w",
+            text_color="#ff9040",
+            font=TemaArgos.ui(11)
+        )
         self.label_prolongados.pack(anchor="w")
-        self.label_falsos = ctk.CTkLabel(fila_chips, text="Falsos descartados: 0", anchor="w",
-                                         text_color="#888", font=ctk.CTkFont(size=11))
+
+        self.label_falsos = ctk.CTkLabel(
+            fila_chips,
+            text="Falsos descartados: 0",
+            anchor="w",
+            text_color="#888",
+            font=TemaArgos.ui(11)
+        )
         self.label_falsos.pack(anchor="w")
-        self.label_bpm = ctk.CTkLabel(fila_chips, text="Frecuencia: 0 / min",
-                                       text_color="cyan", anchor="w", font=ctk.CTkFont(size=11))
+
+        self.label_bpm = ctk.CTkLabel(
+            fila_chips,
+            text="Frecuencia: 0 / min",
+            text_color="cyan",
+            anchor="w",
+            font=TemaArgos.ui(11)
+        )
         self.label_bpm.pack(anchor="w")
 
-        card_perclos = ctk.CTkFrame(mf, corner_radius=8)
-        card_perclos.pack(fill="x", pady=(0, 8))
-        ctk.CTkLabel(card_perclos, text="PERCLOS (60 s)", anchor="w",
-                     font=ctk.CTkFont(size=10, weight="bold"), text_color="gray").pack(
-            fill="x", padx=12, pady=(10, 2))
-        self.label_perclos = ctk.CTkLabel(card_perclos, text="0.0 %", anchor="w",
-                                           font=ctk.CTkFont(size=18, weight="bold"), text_color="orange")
-        self.label_perclos.pack(padx=12, anchor="w")
-        self.bar_perclos = ctk.CTkProgressBar(card_perclos, progress_color="orange")
-        self.bar_perclos.set(0)
-        self.bar_perclos.pack(fill="x", padx=12, pady=(6, 10))
 
-        card_indice = ctk.CTkFrame(mf, corner_radius=8)
+
+        card_perclos = ctk.CTkFrame(
+            mf,
+            corner_radius=TemaArgos.RADIO_CARD,
+            fg_color=TemaArgos.PANEL,
+            border_width=1,
+            border_color=TemaArgos.LINEA
+        )
+        card_perclos.pack(fill="x", pady=(0, 8))
+
+        ctk.CTkLabel(
+            card_perclos,
+            text="PERCLOS (60 s)",
+            anchor="w",
+            font=TemaArgos.ui(10, "bold"),
+            text_color="gray"
+        ).pack(fill="x", padx=12, pady=(10, 2))
+
+        self.label_perclos = ctk.CTkLabel(
+            card_perclos,
+            text="0.0 %",
+            anchor="w",
+            font=TemaArgos.ui(22, "bold"),
+            text_color="orange"
+        )
+        self.label_perclos.pack(padx=12, anchor="w")
+
+        self.bar_perclos = ctk.CTkProgressBar(
+            card_perclos,
+            height=7,
+            corner_radius=4,
+            progress_color="orange",
+            fg_color=TemaArgos.LINEA
+        )
+        self.bar_perclos.set(0)
+        self.bar_perclos.pack(fill="x", padx=12, pady=(8, 12))
+
+
+
+        card_indice = ctk.CTkFrame(
+            mf,
+            corner_radius=TemaArgos.RADIO_CARD,
+            fg_color=TemaArgos.PANEL,
+            border_width=1,
+            border_color=TemaArgos.LINEA
+        )
         card_indice.pack(fill="x", pady=(0, 8))
+
         ctk.CTkLabel(card_indice, text="ÍNDICE DE FATIGA", anchor="w",
-                     font=ctk.CTkFont(size=10, weight="bold"), text_color="gray").pack(
+                    font=ctk.CTkFont(size=10, weight="bold"), text_color="gray").pack(
             fill="x", padx=12, pady=(10, 2))
+
         self.label_indice = ctk.CTkLabel(card_indice, text="0.0 (Normal)", anchor="w",
-                                          font=ctk.CTkFont(size=18, weight="bold"))
+                                        font=ctk.CTkFont(size=18, weight="bold"))
         self.label_indice.pack(padx=12, anchor="w")
+
         self.bar_indice = ctk.CTkProgressBar(card_indice)
         self.bar_indice.set(0)
         self.bar_indice.pack(fill="x", padx=12, pady=(6, 10))
+
 
         # Alerta (siempre visible, fuera del bloque ocultable)
         self.label_alerta = ctk.CTkLabel(columna, text="",
@@ -4687,7 +4902,11 @@ class InterfazFatiga(ctk.CTkFrame):
                                           font=TemaArgos.ui(13, "bold"))
         self.label_alerta.pack(pady=6)
 
+
+##############################################################################################
         # ── Columna derecha: cámara ──
+ #############################################################################################       
+        
         # La etiqueta y la resolución van en una cabecera propia, FUERA del
         # marco: dentro quedaban tapadas por el borde y por el propio video.
         self.frame_camara = ctk.CTkFrame(cuerpo, fg_color="transparent")
@@ -4717,75 +4936,255 @@ class InterfazFatiga(ctk.CTkFrame):
                                          font=TemaArgos.ui(13))
         self.label_video.pack(expand=True, fill="both")
 
-    def _construir_vista_calibracion(self, tab):
-        #ctk.CTkLabel(tab, text="Calibración", font=ctk.CTkFont(size=18, weight="bold"),
-             #        anchor="w").pack(fill="x", pady=(0, 10))
 
+
+
+######################################################################################################### 
+
+
+  
+    def _construir_vista_calibracion(self, tab):
+        tema = TemaArgos
+
+        # ── Contenedor principal ─────────────────────────
         cuerpo = ctk.CTkFrame(tab, fg_color="transparent")
         cuerpo.pack(fill="both", expand=True)
+
         cuerpo.grid_columnconfigure((0, 1), weight=1)
         cuerpo.grid_rowconfigure(0, weight=1)
 
-        col_deteccion = ctk.CTkFrame(cuerpo, corner_radius=8)
-        col_deteccion.grid(row=0, column=0, sticky="nsew", padx=(0, 8))
-        col_imagen = ctk.CTkFrame(cuerpo, corner_radius=8)
-        col_imagen.grid(row=0, column=1, sticky="nsew", padx=(8, 0))
+        # ── Paneles principales ──────────────────────────
+        col_deteccion = ctk.CTkFrame(
+            cuerpo,
+            fg_color="#0A1420",
+            corner_radius=4,
+            border_width=1,
+            border_color=tema.LINEA
+        )
+        col_deteccion.grid(
+            row=0, column=0, sticky="nsew", padx=(0, 8)
+        )
 
-        def slider_row(parent, texto, desde, hasta, valor_def, paso, fmt, callback):
-            ctk.CTkLabel(parent, text=texto, anchor="w",
-                         font=ctk.CTkFont(size=12, weight="bold")).pack(fill="x", padx=12, pady=(12, 0))
-            fila = ctk.CTkFrame(parent, fg_color="transparent")
-            fila.pack(fill="x", padx=12)
-            lbl_val = ctk.CTkLabel(fila, text=fmt.format(valor_def), width=46, anchor="e")
-            lbl_val.pack(side="right")
-            sl = ctk.CTkSlider(fila, from_=desde, to=hasta, number_of_steps=int((hasta - desde) / paso),
-                                command=lambda v, l=lbl_val, f=fmt, cb=callback: (
-                                    l.configure(text=f.format(int(v) if paso >= 1 else round(v, 2))),
-                                    cb(v)
-                                ))
+        col_imagen = ctk.CTkFrame(
+            cuerpo,
+            fg_color="#0A1420",
+            corner_radius=4,
+            border_width=1,
+            border_color=tema.LINEA
+        )
+        col_imagen.grid(
+            row=0, column=1, sticky="nsew", padx=(8, 0)
+        )
+
+        # ── Encabezados de sección ───────────────────────
+        def encabezado(parent, texto):
+            ctk.CTkLabel(
+                parent,
+                text=texto.upper(),
+                font=ctk.CTkFont(
+                    family="Agency FB",
+                    size=20
+                ),
+                text_color=tema.TEXTO
+            ).pack(pady=(14, 5))
+
+            ctk.CTkFrame(
+                parent,
+                height=2,
+                fg_color=tema.ACENTO
+            ).pack(fill="x", padx=14, pady=(0, 5))
+
+
+# ── Constructor de sliders ───────────────────────
+        def slider_row(parent, texto, desde, hasta,
+                    valor_def, paso, fmt, callback):
+
+            ctk.CTkLabel(
+                parent,
+                text=texto,
+                anchor="w",
+                font=tema.ui(12, "bold"),
+                text_color=tema.TEXTO_SUAVE
+            ).pack(
+                fill="x",
+                padx=16,
+                pady=(15, 2)
+            )
+
+            fila = ctk.CTkFrame(
+                parent,
+                fg_color="transparent"
+            )
+            fila.pack(fill="x", padx=16, pady=(0, 3))
+
+            lbl_val = ctk.CTkLabel(
+                fila,
+                text=fmt.format(valor_def),
+                width=58,
+                height=27,
+                anchor="center",
+                font=tema.dato(12, "bold"),
+                text_color=tema.ACENTO_VIVO,
+                fg_color=tema.PANEL_ALTO,
+                corner_radius=4
+            )
+            lbl_val.pack(side="right", padx=(10, 0))
+
+            # Actualizar el indicador numérico
+            def actualizar_indicador(valor):
+                valor_mostrar = int(valor) if paso >= 1 else round(valor, 2)
+                lbl_val.configure(text=fmt.format(valor_mostrar))
+
+            # Actualizar indicador y ejecutar callback al mover
+            def al_mover(valor):
+                actualizar_indicador(valor)
+                callback(valor)
+
+            sl = ctk.CTkSlider(
+                fila,
+                from_=desde,
+                to=hasta,
+                number_of_steps=int((hasta - desde) / paso),
+                height=16,
+                fg_color=tema.LINEA,
+                progress_color=tema.ACENTO_VIVO,
+                button_color=tema.ACENTO_VIVO,
+                button_hover_color="#55A6D0",
+                command=al_mover
+            )
+
             sl.set(valor_def)
-            sl.pack(side="left", fill="x", expand=True, padx=(0, 6))
+
+            # Guardar la función para poder actualizar el número externamente
+            sl.actualizar_indicador = actualizar_indicador
+
+            sl.pack(side="left", fill="x", expand=True)
+
             return sl
 
-        # ── Columna izquierda: Detección ──
-        ctk.CTkLabel(col_deteccion, text="— Detección —", text_color="#aaa").pack(pady=(10, 0))
 
-        self.sl_umbral = slider_row(col_deteccion, "Umbral EAR", 0.10, 0.40, self.p_umbral_ear,
-                                     0.01, "{:.2f}", lambda v: setattr(self, 'p_umbral_ear', round(v, 2)))
+        # ── Columna izquierda: Detección ─────────────────
+        encabezado(col_deteccion, "Detección")
 
-        self.sl_frames = slider_row(col_deteccion, "Frames consecutivos", 1, 10, self.p_frames_cons,
-                                     1, "{}", lambda v: setattr(self, 'p_frames_cons', int(v)))
+        self.sl_umbral = slider_row(
+            col_deteccion, "Umbral EAR",
+            0.10, 0.40, self.p_umbral_ear,
+            0.01, "{:.2f}",
+            lambda v: setattr(
+                self, 'p_umbral_ear', round(v, 2)
+            )
+        )
 
-        self.sl_buffer = slider_row(col_deteccion, "Suavizado EAR (frames)", 1, 15, self.p_buffer_ear,
-                                     1, "{}", self._actualizar_buffer)
+        self.sl_frames = slider_row(
+            col_deteccion, "Frames consecutivos",
+            1, 10, self.p_frames_cons,
+            1, "{}",
+            lambda v: setattr(
+                self, 'p_frames_cons', int(v)
+            )
+        )
 
-        self.sl_frames_max = slider_row(col_deteccion, "Frames máx. cierre", 5, 40, self.p_frames_max,
-                                         1, "{}", lambda v: setattr(self, 'p_frames_max', int(v)))
+        self.sl_buffer = slider_row(
+            col_deteccion, "Suavizado EAR (frames)",
+            1, 15, self.p_buffer_ear,
+            1, "{}",
+            self._actualizar_buffer
+        )
 
-        self.sl_cooldown = slider_row(col_deteccion, "Cooldown post-parpadeo", 0, 20, self.p_cooldown,
-                                       1, "{}", lambda v: setattr(self, 'p_cooldown', int(v)))
+        self.sl_frames_max = slider_row(
+            col_deteccion, "Frames máx. cierre",
+            5, 40, self.p_frames_max,
+            1, "{}",
+            lambda v: setattr(
+                self, 'p_frames_max', int(v)
+            )
+        )
 
-        # ── Columna derecha: Imagen ──
-        ctk.CTkLabel(col_imagen, text="— Imagen —", text_color="#aaa").pack(pady=(10, 0))
+        self.sl_cooldown = slider_row(
+            col_deteccion, "Cooldown post-parpadeo",
+            0, 20, self.p_cooldown,
+            1, "{}",
+            lambda v: setattr(
+                self, 'p_cooldown', int(v)
+            )
+        )
 
-        self.sl_brillo = slider_row(col_imagen, "Brillo", -100, 100, self.p_brillo,
-                                     1, "{:+}", lambda v: setattr(self, 'p_brillo', int(v)))
+        # ── Columna derecha: Imagen ──────────────────────
+        encabezado(col_imagen, "Imagen")
 
-        self.sl_contraste = slider_row(col_imagen, "Contraste", 0.5, 3.0, self.p_contraste,
-                                        0.05, "{:.2f}", lambda v: setattr(self, 'p_contraste', round(v, 2)))
+        self.sl_brillo = slider_row(
+            col_imagen, "Brillo",
+            -100, 100, self.p_brillo,
+            1, "{:+}",
+            lambda v: setattr(
+                self, 'p_brillo', int(v)
+            )
+        )
 
-        self.sl_clahe = slider_row(col_imagen, "CLAHE (anti-reflejos)", 0.0, 8.0, self.p_clahe,
-                                    0.1, "{:.1f}", lambda v: setattr(self, 'p_clahe', round(v, 1)))
+        self.sl_contraste = slider_row(
+            col_imagen, "Contraste",
+            0.5, 3.0, self.p_contraste,
+            0.05, "{:.2f}",
+            lambda v: setattr(
+                self, 'p_contraste', round(v, 2)
+            )
+        )
 
-        ctk.CTkFrame(col_imagen, height=1, fg_color="#444").pack(fill="x", padx=12, pady=12)
+        self.sl_clahe = slider_row(
+            col_imagen, "CLAHE (anti-reflejos)",
+            0.0, 8.0, self.p_clahe,
+            0.1, "{:.1f}",
+            lambda v: setattr(
+                self, 'p_clahe', round(v, 1)
+            )
+        )
 
-        ctk.CTkButton(col_imagen, text="Fijar Cámara (bloquear auto-ajuste)",
-                      fg_color="#555", hover_color="#666",
-                      command=self._fijar_camara).pack(padx=12, pady=(4, 0), fill="x")
+        # ── Separador ────────────────────────────────────
+        ctk.CTkFrame(
+            col_imagen,
+            height=1,
+            fg_color=tema.LINEA
+        ).pack(
+            fill="x",
+            padx=16,
+            pady=(22, 12)
+        )
 
-        ctk.CTkButton(col_imagen, text="Restablecer valores",
-                      fg_color="#555", hover_color="#666",
-                      command=self._restablecer_calibracion).pack(padx=12, pady=(8, 12), fill="x")
+        # ── Estilo de botones ────────────────────────────
+        estilo_boton = {
+            "height": 34,
+            "corner_radius": 3,
+            "border_width": 1,
+            "border_color": tema.ACENTO,
+            "fg_color": tema.PANEL_ALTO,
+            "hover_color": tema.ACENTO,
+            "text_color": tema.TEXTO,
+            "font": tema.ui(12)
+        }
+
+        # ── Botones de acciones ──────────────────────────
+        ctk.CTkButton(
+            col_imagen,
+            text="Fijar Cámara (bloquear auto-ajuste)",
+            command=self._fijar_camara,
+            **estilo_boton
+        ).pack(
+            padx=16,
+            pady=(3, 0),
+            fill="x"
+        )
+
+        ctk.CTkButton(
+            col_imagen,
+            text="Restablecer valores",
+            command=self._restablecer_calibracion,
+            **estilo_boton
+        ).pack(
+            padx=16,
+            pady=(9, 12),
+            fill="x"
+        )
+
 
     def _refrescar_vista_estadisticas(self, contenedor, usuario_id, usuario_nombre):
         """Resumen de eventos descifrados; no infiere duración de sesiones."""
@@ -5176,7 +5575,27 @@ class InterfazFatiga(ctk.CTkFrame):
         hero.pack(fill="x", padx=4, pady=(4, 18))
         cabecera = ctk.CTkFrame(hero, fg_color=tema.PANEL)
         cabecera.pack(fill="x", padx=24, pady=(24, 16))
-        logo = cargar_logo((104, 104))
+        
+        ######################################################################################################
+        # Nuevo Logo Acerca de 
+        try:
+            ruta_logo = os.path.join(
+                os.path.dirname(os.path.abspath(__file__)),
+                "assets",
+                "argos_logo_transparente.png"
+            )
+            imagen_logo = Image.open(ruta_logo)
+            logo = ctk.CTkImage(
+                light_image=imagen_logo,
+                dark_image=imagen_logo,
+                size=(140, 140)
+            )
+        except Exception:
+            logo = None
+            
+       ####################################################################################################### 
+        
+    
         ctk.CTkLabel(cabecera, text="" if logo else "ARGOS", image=logo,
                      width=112, height=112, font=tema.dato(20),
                      text_color=tema.ACENTO_VIVO).pack(side="left", padx=(0, 24))
@@ -5528,6 +5947,22 @@ class InterfazFatiga(ctk.CTkFrame):
         self.sl_brillo.set(self.p_brillo)
         self.sl_contraste.set(self.p_contraste)
         self.sl_clahe.set(self.p_clahe)
+        
+        # Sincronizar los indicadores numéricos
+        sliders = [
+            self.sl_umbral,
+            self.sl_frames,
+            self.sl_buffer,
+            self.sl_frames_max,
+            self.sl_cooldown,
+            self.sl_brillo,
+            self.sl_contraste,
+            self.sl_clahe
+        ]
+
+        for slider in sliders:
+            slider.actualizar_indicador(slider.get())
+            
         # Forzar re-calibración del baseline de ojo abierto
         self.detector.reiniciar()
 
